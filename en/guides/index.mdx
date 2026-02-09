@@ -1,0 +1,76 @@
+---
+title: "First Transaction Guide"
+description: "Complete walkthrough from DAO registration to recording your first transaction"
+---
+
+This guide walks you through the complete setup process to record your first transaction in OpenBook. Whether you're running a service-based DAO (SaaS, subscriptions) or a product-based DAO (retail, coffee shop), this guide has you covered.
+
+## Who Is This For?
+
+<CardGroup cols={2}>
+  <Card title="DAO Managers" icon="user-tie">
+    Learn how to set up transparent financial records for your DAO-operated business
+  </Card>
+  <Card title="Token Holders" icon="coins">
+    Understand how transactions are recorded so you can verify the movement of funds
+  </Card>
+</CardGroup>
+
+## The Setup Flow
+
+Before you can record your first transaction, you need to set up the following:
+
+```mermaid
+flowchart TB
+    A[1. Register DAO] --> B[2. Create Legal Entity]
+    B --> C[3. Create Location]
+    C --> D[4. Set Up Accounts]
+    D --> E{DAO Type?}
+    E -->|Service DAO| F[5. Record Income]
+    E -->|Retail DAO| G[5. Add Resources]
+    G --> H[6. Create Products]
+    H --> I[7. Define Recipes]
+    I --> J[8. Receive Inventory]
+    J --> K[9. First Sale]
+    
+    style A fill:#16A34A,color:#fff
+    style F fill:#16A34A,color:#fff
+    style K fill:#16A34A,color:#fff
+```
+
+<Info>
+  **Service DAOs** (SaaS, subscriptions, consulting) can skip the inventory steps (5-8) and go directly to recording income.
+</Info>
+
+## Quick Overview
+
+| Step | What You'll Do | Required For |
+|------|---------------|--------------|
+| 1 | Register your DAO | All DAOs |
+| 2 | Create Legal Entity | All DAOs |
+| 3 | Create Location | All DAOs |
+| 4 | Set Up Accounts | All DAOs |
+| 5 | Record Income | Service DAOs only |
+| 5-8 | Inventory Setup | Retail DAOs only |
+| 9 | First Sale | Retail DAOs only |
+
+## Real-World Example: Zenland DAO
+
+Throughout this guide, we'll use **Zenland DAO** as our example — a protocol for escrow services that needs to record subscription income.
+
+| Setting | Zenland DAO |
+|---------|-------------|
+| **DAO Type** | Service DAO (no inventory) |
+| **Legal Entity** | Zenland Unregistered |
+| **Location** | Zenland Office |
+| **First Transaction** | X Premium Membership - $48/year |
+
+<Note>
+  You can use any descriptive names for your Legal Entity and Location. If your DAO doesn't have a formal legal structure yet, use something like "DAO Name Unregistered" — the important thing is to start recording transactions transparently.
+</Note>
+
+## Let's Begin
+
+<Card title="Step 1: Register Your DAO" icon="rocket" href="/en/guides/register-dao">
+  Connect your CreateDAO.org DAO to OpenBook
+</Card>

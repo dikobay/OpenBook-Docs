@@ -1,0 +1,130 @@
+---
+title: "Step 2: Create Legal Entity"
+description: "Set up your business structure with fiscal settings"
+---
+
+A **Legal Entity** represents a real-world business structure that operates under your DAO. This is where you configure fiscal settings like currency and tax rates.
+
+<Info>
+  **Don't have a registered company yet?** No problem! Many DAOs start without formal legal structures. You can use a descriptive name like "Zenland Unregistered" to get started — the important thing is to begin recording transactions transparently.
+</Info>
+
+## Why Legal Entities?
+
+<CardGroup cols={2}>
+  <Card title="Separate Accounting" icon="building">
+    Each entity has its own Chart of Accounts, transactions, and reports
+  </Card>
+  <Card title="Multi-Country Support" icon="globe">
+    Different entities for different jurisdictions with varying tax rules
+  </Card>
+</CardGroup>
+
+<Note>
+  Most DAOs start with **one Legal Entity**. You can add more later if your DAO expands to multiple businesses or countries.
+</Note>
+
+## What You'll Configure
+
+| Field | Description | Example (Zenland DAO) |
+|-------|-------------|----------------------|
+| Legal Name | Official or descriptive name | "Zenland Unregistered" |
+| Country | Operating jurisdiction | United States (US) |
+| Default Currency | Primary operating currency | USD (US Dollar) |
+| Tax Rate | Default VAT/Sales tax | 0% (if no sales tax) |
+| Tax Name | What you call the tax | "Sales Tax" |
+| Fiscal Year Start | When your fiscal year begins | January (Month 1) |
+
+## Creating a Legal Entity
+
+<Steps>
+  <Step title="Navigate to Organization">
+    From your DAO dashboard, go to **Organization** in the sidebar.
+  </Step>
+  <Step title="Click Add Entity">
+    Click the **+ Add Entity** button.
+  </Step>
+  <Step title="Enter Basic Information">
+    Fill in:
+    - **Legal Name**: Your company's name or a descriptive placeholder
+      - Example: `Zenland Unregistered`
+    - **Registration Number**: Tax ID or company registration (optional)
+    - **Country**: Select from the dropdown
+  </Step>
+  <Step title="Configure Currency">
+    Select your **Default Currency**. This will be used for:
+    - All transactions by default
+    - Financial reports
+    - Account balances
+    
+    For Zenland DAO, we select **USD** since the X Premium subscription costs $48.
+    
+    <Tip>
+      Can't find your currency? Click **+ New Currency** to add it.
+    </Tip>
+  </Step>
+  <Step title="Set Tax Defaults">
+    Configure:
+    - **Tax Rate**: Default percentage (e.g., 0.00 for no tax, 12.00 for 12%)
+    - **Tax Name**: Label shown on receipts (e.g., "VAT", "Sales Tax")
+    
+    <Note>
+      For digital services/subscriptions, tax requirements vary by jurisdiction. Consult with an accountant if unsure.
+    </Note>
+  </Step>
+  <Step title="Save">
+    Click **Create Entity** to save.
+  </Step>
+</Steps>
+
+## Example: Zenland DAO Setup
+
+Here's how Zenland DAO configured their Legal Entity:
+
+```
+Legal Name: Zenland Unregistered
+Country: United States
+Currency: USD
+Tax Rate: 0%
+Tax Name: Sales Tax
+Fiscal Year Start: January
+```
+
+## What Gets Created Automatically
+
+When you create a Legal Entity, OpenBook automatically seeds:
+
+### Chart of Accounts
+
+A complete double-entry accounting structure:
+
+| Code Range | Type | Examples |
+|------------|------|----------|
+| 1xxx | Assets | Cash, Bank, Accounts Receivable |
+| 2xxx | Liabilities | Accounts Payable, Tax Payable |
+| 3xxx | Equity | Owner's Equity, Retained Earnings |
+| 4xxx | Revenue | Service Revenue, Product Sales |
+| 5xxx-6xxx | Expenses | Operating Expenses, COGS |
+
+### Default Payment Methods
+
+- Cash
+- Card (Visa/Mastercard)
+- Bank Transfer
+
+<Info>
+  You can customize accounts and payment methods later in **Accounting → Accounts**.
+</Info>
+
+## For Token Holders
+
+As a token holder verifying transactions, the Legal Entity tells you:
+- **Which country's laws** govern the business
+- **What currency** transactions are denominated in
+- **What tax rate** applies to transactions
+
+All of this is publicly visible on the transparency dashboard.
+
+<Card title="Next: Create Location" icon="arrow-right" href="/en/guides/create-location">
+  Add a physical or virtual business location
+</Card>

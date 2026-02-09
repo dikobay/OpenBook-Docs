@@ -1,0 +1,108 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "OpenBook",
+  "description": "Transparent, decentralized-ready Operating System (CRM/ERP/POS) for DAOs operating Real World Assets",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#07C983",
+    "dark": "#15803D"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/logo.png",
+    "dark": "/logo/logo.png"
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "default": true,
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "en/index",
+              "en/quickstart"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "en/guides/index",
+              "en/guides/register-dao",
+              "en/guides/create-legal-entity",
+              "en/guides/create-location",
+              "en/guides/setup-accounts",
+              "en/guides/record-income",
+              "en/guides/add-resources",
+              "en/guides/create-products",
+              "en/guides/define-recipes",
+              "en/guides/receive-inventory",
+              "en/guides/first-sale"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "en/features/overview"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "ru",
+        "groups": [
+          {
+            "group": "Начало работы",
+            "pages": [
+              "ru/index",
+              "ru/quickstart"
+            ]
+          },
+          {
+            "group": "Возможности",
+            "pages": [
+              "ru/features/overview"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/openbook",
+          "icon": "github"
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@openbook.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "/en/quickstart"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/openbook"
+    }
+  }
+}

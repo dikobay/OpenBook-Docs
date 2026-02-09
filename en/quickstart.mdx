@@ -1,0 +1,81 @@
+---
+title: "Quickstart"
+description: "Get OpenBook up and running in minutes"
+---
+
+## Prerequisites
+
+Before you begin, make sure you have the following installed:
+
+- Docker & Docker Compose
+- Python 3.10+
+- Node.js 18+
+
+## Quick Start
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone <repo-url>
+    cd openbook
+    ```
+  </Step>
+  <Step title="Start the database">
+    ```bash
+    docker-compose up -d db
+    ```
+  </Step>
+  <Step title="Run the Backend">
+    ```bash
+    cd backend
+    python -m venv venv
+    source venv/bin/activate  # On Windows: venv\Scripts\activate
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload
+    ```
+  </Step>
+  <Step title="Run the Frontend">
+    ```bash
+    cd frontend
+    npm install
+    npm run dev
+    ```
+  </Step>
+  <Step title="Access the applications">
+    - **Backend API**: http://localhost:8000
+    - **API Docs**: http://localhost:8000/docs
+    - **Frontend**: http://localhost:3000
+  </Step>
+</Steps>
+
+## Project Structure
+
+```
+openbook/
+├── backend/              # FastAPI Application
+│   ├── app/
+│   │   ├── api/          # REST Endpoints
+│   │   ├── core/         # Config & Security
+│   │   ├── db/           # Database setup
+│   │   ├── models/       # SQLModel schemas
+│   │   ├── schemas/      # Pydantic DTOs
+│   │   └── services/     # Business Logic
+│   └── tests/
+├── frontend/             # Next.js Application
+│   ├── app/              # App Router pages
+│   └── public/           # Static assets
+├── plan/                 # Project Documentation
+└── docker-compose.yml    # Local development setup
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Features Overview"
+    icon="list-check"
+    href="/en/features/overview"
+  >
+    Explore all OpenBook capabilities
+  </Card>
+</CardGroup>

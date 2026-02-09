@@ -1,0 +1,46 @@
+---
+title: "Быстрый старт"
+description: "Запустите OpenBook за несколько минут"
+---
+
+<Note>
+  🚧 **Русская версия документации находится в разработке**
+  
+  Эта страница является заглушкой. Полная русская документация будет добавлена в ближайшее время.
+  
+  Пока вы можете использовать [английскую версию документации](/en/quickstart).
+</Note>
+
+## Требования
+
+- Docker и Docker Compose
+- Python 3.10+
+- Node.js 18+
+
+## Быстрый запуск
+
+```bash
+# Клонируйте репозиторий
+git clone <repo-url>
+cd openbook
+
+# Запустите базу данных
+docker-compose up -d db
+
+# Запустите бэкенд
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+## Следующие шаги
+
+<Card
+  title="Обзор возможностей"
+  icon="list-check"
+  href="/ru/features/overview"
+>
+  Изучите все возможности OpenBook
+</Card>

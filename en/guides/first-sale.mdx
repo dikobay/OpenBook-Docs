@@ -1,0 +1,172 @@
+---
+title: "Step 9: Record Your First Sale"
+description: "Complete a POS transaction with full double-entry accounting"
+---
+
+<Warning>
+  **Service DAOs: Skip this step!**
+  
+  If you're running a SaaS, subscription, or consulting business (like Zenland DAO), use [Record Income](/en/guides/record-income) to record subscription/service income instead.
+</Warning>
+
+🎉 **Congratulations!** You've completed all the setup. Now let's record your first sale and see how OpenBook handles the complete accounting flow.
+
+## What Happens in a Sale
+
+When a customer buys a Cappuccino for $5.00 (with 12% tax):
+
+```mermaid
+flowchart TB
+    S[Sale Created] --> L[Ledger Entries]
+    S --> SM[Stock Movements]
+    S --> LS[Location Stock Updated]
+    
+    L --> D1[DR: Cash $5.60]
+    L --> C1[CR: Sales Revenue $5.00]
+    L --> C2[CR: Tax Payable $0.60]
+    L --> D2[DR: COGS $0.88]
+    L --> C3[CR: Inventory Assets $0.88]
+    
+    SM --> SM1[-18g Coffee Beans]
+    SM --> SM2[-150ml Milk]
+    SM --> SM3[-1 Paper Cup]
+    
+    style S fill:#16A34A,color:#fff
+```
+
+## Recording a Sale
+
+<Steps>
+  <Step title="Open POS">
+    Navigate to **Sales → POS** or use the POS shortcut
+  </Step>
+  <Step title="Select Products">
+    Tap products from the menu to add them to the cart:
+    - 2× Cappuccino @ $5.00
+    - 1× Croissant @ $3.50
+  </Step>
+  <Step title="Review Cart">
+    ```
+    2× Cappuccino        $10.00
+    1× Croissant          $3.50
+    ─────────────────────────────
+    Subtotal             $13.50
+    Tax (12%)             $1.62
+    ─────────────────────────────
+    Total                $15.12
+    ```
+  </Step>
+  <Step title="Select Payment Method">
+    Choose how the customer paid:
+    - Cash
+    - Card
+    - Mobile payment
+    - Split payment (multiple methods)
+  </Step>
+  <Step title="Complete Sale">
+    Click **Complete Sale** to process
+  </Step>
+  <Step title="Receipt Generated">
+    A receipt number is generated (e.g., `RCP-20250106-0001`)
+  </Step>
+</Steps>
+
+## The Complete Accounting Trail
+
+### 1. Transaction Record
+
+| Field | Value |
+|-------|-------|
+| Transaction # | TXN-20250106-0001 |
+| Type | SALE |
+| Date | 2025-01-06 |
+| Total | $15.12 |
+| Description | POS Sale #RCP-20250106-0001 |
+
+### 2. Ledger Entries (Double-Entry)
+
+| Account | Debit | Credit |
+|---------|-------|--------|
+| Cash on Hand | $15.12 | |
+| Sales Revenue | | $13.50 |
+| Sales Tax Payable | | $1.62 |
+| Cost of Goods Sold | $1.76 | |
+| Inventory - Coffee Beans | | $0.86 |
+| Inventory - Milk | | $0.60 |
+| Inventory - Cups | | $0.22 |
+| Inventory - Lids | | $0.10 |
+
+<Check>
+  **Debits = Credits**: $16.90 = $16.90 ✓
+</Check>
+
+### 3. Stock Movements
+
+| Resource | Change | New Balance |
+|----------|--------|-------------|
+| Coffee Beans | -36g | 4,964g |
+| Whole Milk | -300ml | 19,700ml |
+| Paper Cup (Small) | -2 | 198 pcs |
+| Plastic Lid | -2 | 398 pcs |
+
+## For Token Holders: Verification
+
+As a token holder, you can verify:
+
+<AccordionGroup>
+  <Accordion title="Revenue Accuracy">
+    - Total sales match receipt count
+    - Tax collected matches tax rate × sales
+    - No unexplained discounts
+  </Accordion>
+  <Accordion title="Inventory Integrity">
+    - Stock movements match sales volume
+    - COGS aligns with product recipes
+    - Waste/adjustment movements are documented
+  </Accordion>
+  <Accordion title="Cash Reconciliation">
+    - Cash account balance matches physical count
+    - Deposits to bank are recorded
+    - Timing differences are explained
+  </Accordion>
+</AccordionGroup>
+
+## What's Next?
+
+You've successfully:
+- ✅ Registered your DAO
+- ✅ Set up your business structure
+- ✅ Added inventory
+- ✅ Created products and recipes
+- ✅ Recorded your first sale
+
+<CardGroup cols={2}>
+  <Card title="Daily Operations" icon="calendar-check" href="/en/features/overview">
+    Learn about end-of-day reports, shift management, and more
+  </Card>
+  <Card title="Financial Reports" icon="chart-line" href="/en/features/overview">
+    Generate Trial Balance, P&L, and transparency dashboards
+  </Card>
+</CardGroup>
+
+---
+
+## Summary: The Full Flow
+
+```mermaid
+flowchart LR
+    A[DAO] --> B[Legal Entity]
+    B --> C[Location]
+    B --> D[Resources]
+    B --> E[Products]
+    E --> F[Recipes]
+    D --> G[Stock via Purchase]
+    G --> H[Sale]
+    H --> I[Revenue + COGS + Inventory Updated]
+    
+    style A fill:#16A34A,color:#fff
+    style H fill:#16A34A,color:#fff
+    style I fill:#16A34A,color:#fff
+```
+
+Every sale in OpenBook creates a complete, auditable, double-entry accounting record that token holders can verify at any time.

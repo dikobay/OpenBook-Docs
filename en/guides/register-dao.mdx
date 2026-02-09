@@ -1,0 +1,103 @@
+---
+title: "Step 1: Register Your DAO"
+description: "Connect your on-chain DAO to OpenBook"
+---
+
+The first step to using OpenBook is registering your DAO. This connects your on-chain governance (Governor contract) to OpenBook's transparent accounting system.
+
+<Warning>
+  **CreateDAO.org Required**
+  
+  OpenBook only works with DAOs created via [CreateDAO.org](https://createdao.org). If your DAO was created through other platforms (Aragon, Compound, custom contracts), please use [Tally](https://tally.xyz) or [Snapshot](https://snapshot.org) for governance instead.
+</Warning>
+
+## Prerequisites
+
+Before registering, ensure you have:
+
+<CardGroup cols={2}>
+  <Card title="CreateDAO.org DAO" icon="file-contract">
+    Your DAO must be deployed via CreateDAO.org on a supported chain (Base, Polygon, Sepolia)
+  </Card>
+  <Card title="Manager Wallet" icon="wallet">
+    You must be the **Manager** of the Governor contract to register
+  </Card>
+</CardGroup>
+
+## What Gets Registered
+
+When you register a DAO, OpenBook fetches the following from your smart contracts:
+
+| Field | Source | Editable? |
+|-------|--------|-----------|
+| DAO Name | Governor contract | ❌ No |
+| Token Name | Token contract | ❌ No |
+| Token Symbol | Token contract | ❌ No |
+| Token Decimals | Token contract | ❌ No |
+| Description | You provide | ✅ Yes |
+| Logo | You upload | ✅ Yes |
+| Social Links | You provide | ✅ Yes |
+
+<Note>
+  The DAO name and token details are fetched directly from the blockchain and cannot be edited. This ensures authenticity and prevents impersonation.
+</Note>
+
+## Registration Steps
+
+<Steps>
+  <Step title="Connect Your Wallet">
+    Click **Connect Wallet** and authenticate with the wallet that is set as the Manager in your Governor contract.
+  </Step>
+  <Step title="Navigate to DAO Registration">
+    After logging in, click **Register DAO** from the dashboard.
+  </Step>
+  <Step title="Enter Contract Details">
+    Provide:
+    - **Chain**: Select the network where your DAO is deployed
+    - **Governor Address**: Your DAOGovernor contract address
+    
+    OpenBook will automatically fetch and verify:
+    - Token address
+    - Timelock address
+    - Token metadata (name, symbol, decimals)
+  </Step>
+  <Step title="Add DAO Metadata">
+    Customize your DAO's public profile:
+    - **Description**: What does your DAO do?
+    - **Logo**: Upload a high-quality logo
+    - **Website URL**: Your DAO's website
+    - **Twitter/Discord**: Social links for community
+  </Step>
+  <Step title="Sign & Confirm">
+    Sign the verification message with your wallet to prove you're the Manager.
+  </Step>
+</Steps>
+
+## What Happens Behind the Scenes
+
+```mermaid
+sequenceDiagram
+    participant User as Manager Wallet
+    participant OB as OpenBook
+    participant BC as Blockchain
+    
+    User->>OB: Submit Governor Address
+    OB->>BC: Verify manager()
+    BC-->>OB: Return manager address
+    OB->>OB: Confirm wallet matches
+    OB->>BC: Fetch token metadata
+    BC-->>OB: Return name, symbol, decimals
+    OB->>OB: Create DAO record
+    OB->>User: DAO Registered ✓
+```
+
+## After Registration
+
+Once your DAO is registered, you are automatically:
+- Added as an **Admin** member with full permissions
+- Redirected to your new DAO dashboard
+- Ready to create your first Legal Entity
+
+<Card title="Next: Create Legal Entity" icon="arrow-right" href="/en/guides/create-legal-entity">
+  Set up your business structure with fiscal settings
+</Card>

@@ -1,0 +1,104 @@
+---
+title: "Step 7: Define Recipes"
+description: "Link products to the resources they consume"
+---
+
+<Warning>
+  **Service DAOs: Skip this step!**
+  
+  If you're running a SaaS, subscription, or consulting business (like Zenland DAO), skip to [Record Income](/en/guides/record-income) instead.
+</Warning>
+
+**Recipes** define what resources are consumed when you sell a product. This is how OpenBook calculates:
+- **Cost of Goods Sold (COGS)** for each sale
+- **Inventory deductions** automatically
+
+## How Recipes Work
+
+```mermaid
+flowchart LR
+    P[Product: Cappuccino] --> R1[18g Coffee Beans]
+    P --> R2[150ml Milk]
+    P --> R3[1 Paper Cup]
+    
+    style P fill:#16A34A,color:#fff
+```
+
+When you sell 1 Cappuccino, OpenBook automatically:
+1. Deducts 18g from Coffee Beans inventory
+2. Deducts 150ml from Milk inventory
+3. Deducts 1 from Paper Cup inventory
+4. Calculates COGS using weighted average costs
+
+## Adding Recipe Items
+
+<Steps>
+  <Step title="Navigate to Product">
+    Go to **Products → Catalog** and click on a product
+  </Step>
+  <Step title="Open Recipe Tab">
+    Click the **Recipe** tab in the product detail view
+  </Step>
+  <Step title="Add Ingredient">
+    Click **+ Add Ingredient** and select:
+    - **Resource**: Which raw material
+    - **Quantity**: How much is used
+    - **Unit**: Measurement unit (must be compatible with resource's unit)
+  </Step>
+  <Step title="Repeat for All Ingredients">
+    Add all resources consumed by this product
+  </Step>
+</Steps>
+
+## Coffee Shop Recipe Examples
+
+### Cappuccino Recipe
+
+| Resource | Quantity | Unit | Approx. Cost |
+|----------|----------|------|--------------|
+| Arabica Coffee Beans | 18 | g | $0.43 |
+| Whole Milk | 150 | ml | $0.30 |
+| Paper Cup (Small) | 1 | pcs | $0.10 |
+| Plastic Lid | 1 | pcs | $0.05 |
+| **Total COGS** | | | **$0.88** |
+
+### Latte Recipe
+
+| Resource | Quantity | Unit | Approx. Cost |
+|----------|----------|------|--------------|
+| Arabica Coffee Beans | 18 | g | $0.43 |
+| Whole Milk | 200 | ml | $0.40 |
+| Paper Cup (Large) | 1 | pcs | $0.12 |
+| Plastic Lid | 1 | pcs | $0.05 |
+| **Total COGS** | | | **$1.00** |
+
+## Unit Conversions
+
+Recipes can use different units than the resource's base unit. OpenBook handles conversions automatically:
+
+| If Recipe Uses | And Resource Uses | OpenBook Will | 
+|----------------|-------------------|---------------|
+| 18g | g (Grams) | Deduct 18g directly |
+| 0.5kg | g (Grams) | Convert to 500g, then deduct |
+| 150ml | ml (Milliliters) | Deduct 150ml directly |
+| 0.15l | ml (Milliliters) | Convert to 150ml, then deduct |
+
+## Products Without Recipes
+
+Some products don't consume inventory:
+- **Services** (e.g., "Consultation" at $100/hour)
+- **Digital goods**
+- **Items sold at cost** (direct resale)
+
+For these, simply don't add any recipe items. The product will still be sellable, but no inventory will be deducted.
+
+## For Token Holders
+
+Recipes provide **cost transparency**:
+- See exactly what goes into each product
+- Verify that COGS matches actual ingredient costs
+- Catch discrepancies between recorded and actual usage
+
+<Card title="Next: Receive Inventory" icon="arrow-right" href="/en/guides/receive-inventory">
+  Stock up before making sales
+</Card>

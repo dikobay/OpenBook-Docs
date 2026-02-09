@@ -1,0 +1,107 @@
+---
+title: "Step 3: Create Location"
+description: "Add physical or virtual business locations for transaction tracking"
+---
+
+**Locations** represent where your business operates — physical branches, warehouses, virtual offices, or even just a logical grouping for transactions.
+
+<Info>
+  **Every Legal Entity needs at least one Location** to record transactions. For service DAOs without physical locations, simply create a virtual location like "Main Office" or "Online Operations".
+</Info>
+
+## When You Need Locations
+
+| Scenario | Location Example |
+|----------|-----------------|
+| SaaS/Subscription service | "Zenland Office" or "Online" |
+| Coffee shop with 3 branches | One location per branch |
+| Remote consulting | "Virtual Office" |
+| DAO with central warehouse + stores | One location per physical site |
+
+## Creating a Location
+
+<Steps>
+  <Step title="Navigate to Entity Detail">
+    Go to **Organization** → Click on your Legal Entity
+  </Step>
+  <Step title="Add Location">
+    In the **Locations** section, click **+ Add Location**
+  </Step>
+  <Step title="Enter Details">
+    Fill in:
+    - **Name**: Human-friendly name
+      - Example: `Zenland Office`
+    - **Code**: Short identifier (used in reports)
+      - Example: `ZEN01`
+    - **Address**: Physical address (optional for virtual locations)
+    - **Phone**: Contact number (optional)
+    - **Timezone**: Location's timezone for accurate timestamps
+  </Step>
+  <Step title="Save">
+    Click **Create Location**
+  </Step>
+</Steps>
+
+## Example: Zenland DAO Setup
+
+Here's how Zenland DAO configured their Location:
+
+```
+Name: Zenland Office
+Code: ZEN01
+Address: (empty - virtual location)
+Timezone: UTC
+```
+
+<Tip>
+  For service DAOs, the location is mainly used for organizing transactions and reports. You don't need a physical address — just a descriptive name.
+</Tip>
+
+## Location Codes
+
+The **Code** field is a short identifier used in:
+- Transaction references (e.g., "TXN-ZEN01-2025-001")
+- Receipt numbers
+- Reports and filters
+
+<Note>
+  Use consistent, memorable codes like:
+  - `HQ` for headquarters
+  - `ZEN01` for Zenland Office
+  - `ONLINE` for e-commerce
+  - `DT01` for Downtown Branch 1
+</Note>
+
+## For Retail DAOs: Inventory Per Location
+
+If you're running a retail DAO with inventory, stock will be tracked separately at each location:
+
+```
+Legal Entity: Coffee DAO LLC
+├── Location: Downtown (DT01)
+│   ├── Coffee Beans: 5,000g
+│   └── Paper Cups: 500 pcs
+│
+└── Location: Airport (AIR01)
+    ├── Coffee Beans: 2,000g
+    └── Paper Cups: 300 pcs
+```
+
+<Info>
+  **Service DAOs** don't track inventory, so you only need one location to get started.
+</Info>
+
+## For Token Holders
+
+Locations provide **operational transparency**:
+- See which location generated which revenue
+- Track transactions by branch
+- Verify that operations match physical reality (for audits)
+
+## What's Next?
+
+Now that you have a Location set up, you need to configure your Chart of Accounts before recording transactions.
+
+<Card title="Next: Set Up Accounts" icon="arrow-right" href="/en/guides/setup-accounts">
+  Configure your Chart of Accounts for recording transactions
+</Card>

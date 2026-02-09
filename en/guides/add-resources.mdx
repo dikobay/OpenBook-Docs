@@ -1,0 +1,110 @@
+---
+title: "Step 5: Add Resources"
+description: "Define raw materials and inventory items your business uses"
+---
+
+<Warning>
+  **Service DAOs: Skip this step!**
+  
+  If you're running a SaaS, subscription, or consulting business (like Zenland DAO), you don't need to track inventory. Skip to [Record Income](/en/guides/record-income) instead.
+</Warning>
+
+**Resources** are the raw materials, ingredients, and supplies that get consumed to create your products. Think of them as the inputs that go into what you sell.
+
+## Examples of Resources
+
+| Business Type | Example Resources |
+|--------------|-------------------|
+| Coffee Shop | Coffee beans, Milk, Sugar, Paper cups, Lids |
+| Restaurant | Flour, Meat, Vegetables, Cooking oil, Napkins |
+| Retail Store | Products for resale, Packaging, Shopping bags |
+| Service Business | Office supplies, Consumables |
+
+## Resource Properties
+
+Each resource has:
+
+| Property | Description | Example |
+|----------|-------------|---------|
+| Name | What you call it | "Arabica Coffee Beans" |
+| Unit | How it's measured | Grams (g) |
+| SKU | Internal code (optional) | "RES-BEAN-001" |
+| Track Stock | Count inventory? | Yes |
+| Min Stock Level | Alert threshold | 500g |
+| Current Cost | Weighted average cost per unit | $0.024/g |
+
+## Adding Resources
+
+<Steps>
+  <Step title="Navigate to Inventory">
+    Go to **Inventory → Resources** from the sidebar
+  </Step>
+  <Step title="Click Add Resource">
+    Click the **+ Add Resource** button
+  </Step>
+  <Step title="Enter Basic Info">
+    - **Name**: Descriptive name
+    - **SKU**: Optional internal tracking code
+    - **Description**: What is this resource?
+  </Step>
+  <Step title="Select Unit of Measure">
+    Choose how this resource is measured:
+    
+    | Category | Units |
+    |----------|-------|
+    | Mass | g, kg, mg |
+    | Volume | ml, l |
+    | Count | pcs (pieces) |
+    | Time | hr (hours) |
+    
+    <Tip>
+      Use the smallest practical unit. For coffee beans, use **grams** (g) not kilograms — it's more precise for recipes.
+    </Tip>
+  </Step>
+  <Step title="Configure Stock Tracking">
+    - **Track Stock**: Enable for physical inventory
+    - **Min Stock Level**: Get alerts when stock falls below this
+  </Step>
+  <Step title="Save">
+    Click **Create Resource**
+  </Step>
+</Steps>
+
+## Cost Tracking (Weighted Average)
+
+OpenBook uses **Weighted Average Cost (WAC)** for inventory valuation. Here's how it works:
+
+<Accordion title="How Weighted Average Cost Works">
+
+When you purchase inventory at different prices, OpenBook calculates the average:
+
+**Example:**
+1. You have 1,000g of beans at $0.02/g = $20.00
+2. You buy 2,000g more at $0.025/g = $50.00
+3. New WAC = ($20 + $50) / (1,000 + 2,000) = **$0.0233/g**
+
+This average cost is used for Cost of Goods Sold (COGS) when you make a sale.
+
+</Accordion>
+
+<Info>
+  You don't need to set the initial cost manually. It will be calculated when you receive your first inventory (Step 7).
+</Info>
+
+## Coffee Shop Example
+
+Here are the resources for a typical coffee shop:
+
+| Resource | Unit | Min Stock | Notes |
+|----------|------|-----------|-------|
+| Arabica Coffee Beans | g | 500 | Main ingredient |
+| Whole Milk | ml | 2000 | For lattes, cappuccinos |
+| Oat Milk | ml | 1000 | Dairy alternative |
+| Sugar | g | 200 | For sweetening |
+| Paper Cup (Small) | pcs | 50 | 8oz cups |
+| Paper Cup (Large) | pcs | 50 | 12oz cups |
+| Plastic Lids | pcs | 100 | Fits both sizes |
+
+<Card title="Next: Create Products" icon="arrow-right" href="/en/guides/create-products">
+  Define what you sell to customers
+</Card>

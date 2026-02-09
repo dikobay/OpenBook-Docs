@@ -1,0 +1,107 @@
+---
+title: "Step 6: Create Products"
+description: "Define what you sell to customers"
+---
+
+<Warning>
+  **Service DAOs: Skip this step!**
+  
+  If you're running a SaaS, subscription, or consulting business (like Zenland DAO), skip to [Record Income](/en/guides/record-income) instead.
+</Warning>
+
+**Products** are what you sell to customers — the finished goods or services that appear on receipts and generate revenue.
+
+## Products vs Resources
+
+| | Resources | Products |
+|--|-----------|----------|
+| **What** | Raw materials (inputs) | Finished goods (outputs) |
+| **Examples** | Coffee beans, Milk | Cappuccino, Latte |
+| **Pricing** | Cost-based | Sell price |
+| **Customers see** | ❌ No | ✅ Yes (on POS) |
+
+## Product Properties
+
+| Property | Description | Example |
+|----------|-------------|---------|
+| Name | Display name | "Cappuccino" |
+| Category | Grouping for POS | "Hot Drinks" |
+| Price | Selling price | $5.00 |
+| SKU | Barcode/POS code | "PROD-CAP-001" |
+| Taxable | Apply tax? | Yes |
+| Available | Show in POS? | Yes |
+
+## Creating Categories First
+
+Before adding products, organize them into categories:
+
+<Steps>
+  <Step title="Navigate to Products">
+    Go to **Products → Categories** from the sidebar
+  </Step>
+  <Step title="Add Categories">
+    Create categories like:
+    - Hot Drinks
+    - Cold Drinks
+    - Pastries
+    - Merchandise
+  </Step>
+</Steps>
+
+## Adding Products
+
+<Steps>
+  <Step title="Navigate to Products">
+    Go to **Products → Catalog** from the sidebar
+  </Step>
+  <Step title="Click Add Product">
+    Click the **+ Add Product** button
+  </Step>
+  <Step title="Enter Product Details">
+    - **Name**: What customers see
+    - **Category**: Select from your categories
+    - **Price**: Selling price (in your default currency)
+    - **SKU**: Optional barcode or POS code
+    - **Description**: Optional additional info
+  </Step>
+  <Step title="Configure Tax">
+    - **Taxable**: Enable to apply default tax rate
+    - **Tax Override**: Set a different rate if needed (e.g., 0% for essential goods)
+  </Step>
+  <Step title="Set Availability">
+    - **Available**: Show on POS
+    - **Available Locations**: All locations or specific ones
+  </Step>
+  <Step title="Save">
+    Click **Create Product**
+  </Step>
+</Steps>
+
+## Coffee Shop Menu Example
+
+| Product | Category | Price | Taxable |
+|---------|----------|-------|---------|
+| Espresso | Hot Drinks | $3.00 | Yes |
+| Cappuccino | Hot Drinks | $5.00 | Yes |
+| Latte | Hot Drinks | $5.50 | Yes |
+| Iced Americano | Cold Drinks | $4.50 | Yes |
+| Croissant | Pastries | $3.50 | Yes |
+| Branded Mug | Merchandise | $15.00 | Yes |
+
+## How Pricing Works
+
+When a sale is made:
+
+```
+Sale Total = (Product Price × Quantity) + Tax - Discounts
+```
+
+The **cost** (how much it costs you to make the product) comes from the **Recipe** — which we'll set up next.
+
+<Info>
+  Products don't track inventory directly. Inventory is tracked through **Resources**. The **Recipe** connects products to the resources they consume.
+</Info>
+
+<Card title="Next: Define Recipes" icon="arrow-right" href="/en/guides/define-recipes">
+  Link products to the resources they consume
+</Card>
